@@ -1,11 +1,11 @@
 import { useState } from "react";
 import AmountInput from "./components/AmountInput";
 import PaymentModal from "./components/PaymentModal";
-import { type PartialMintQuoteResponse } from "@cashu/cashu-ts";
+import { type MintQuoteResponse } from "@cashu/cashu-ts";
 import { wallet } from "./wallet";
 
 function App() {
-  const [quote, setQuote] = useState<PartialMintQuoteResponse | undefined>();
+  const [quote, setQuote] = useState<MintQuoteResponse | undefined>();
 
   async function handleSubmit(amount: number) {
     const quoteRes = await wallet.createMintQuote(amount);
