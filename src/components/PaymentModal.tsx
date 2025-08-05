@@ -1,5 +1,8 @@
 import type { PartialMintQuoteResponse } from "@cashu/cashu-ts";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { wallet } from "../wallet";
+import InvoiceQR from "./InvoiceQR";
 
 interface ModalProps {
   quote?: PartialMintQuoteResponse;
@@ -9,6 +12,19 @@ interface ModalProps {
 }
 
 function PaymentModal({ quote, setQuote }: ModalProps) {
+  const [isPaid, setIsPaid] = useState(false);
+  useEffect(() => {
+    if (quote) {
+      wallet.onMintQuotePaid(
+        quote.quote,
+        () => {
+          console.log("Quote has beed paid!!");
+          setIsPaid(true);
+        },
+        console.error,
+      );
+    }
+  }, [quote]);
   if (!quote) return null;
 
   function onClose() {
@@ -23,13 +39,8 @@ function PaymentModal({ quote, setQuote }: ModalProps) {
         onClick={onClose}
       />
       {/* Modal content */}
-      <div className="relative bg-white rounded-lg p-6 max-w-md w-full mx-4 shadow-xl">
-        <button
-          onClick={onClose}
-          className="absolute top-2 right-2 text-gray-500 hover:text-gray-700 text-xl font-bold"
-        >
-          ×
-        </button>
+      <div className="relative flex flex-col  items-center bg-white rounded-lg p-6 max-w-md w-full mx-4 shadow-xl">
+        <InvoiceQR invoice={quote.request} />
       </div>
     </div>,
     document.body,

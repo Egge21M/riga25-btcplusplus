@@ -1,14 +1,8 @@
 import { useState } from "react";
 import AmountInput from "./components/AmountInput";
 import PaymentModal from "./components/PaymentModal";
-import {
-  CashuMint,
-  CashuWallet,
-  type PartialMintQuoteResponse,
-} from "@cashu/cashu-ts";
-
-const MINT_URL = "https://nofees.testnut.cashu.space";
-const wallet = new CashuWallet(new CashuMint(MINT_URL));
+import { type PartialMintQuoteResponse } from "@cashu/cashu-ts";
+import { wallet } from "./wallet";
 
 function App() {
   const [quote, setQuote] = useState<PartialMintQuoteResponse | undefined>();
