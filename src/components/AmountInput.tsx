@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import Button from "./Button";
 
 type AmountInputProps = {
   onSubmit: (amount: number) => void;
@@ -17,8 +18,7 @@ function AmountInput({ onSubmit }: AmountInputProps) {
         />
         <p>SATS</p>
       </div>
-      <button
-        className="py-2 px-1 bg-zinc-800 border-zinc-700 border-2 rounded hover:bg-zinc-600 hover:cursor-pointer"
+      <Button
         onClick={() => {
           const val = inputRef.current?.valueAsNumber;
           if (val) {
@@ -27,7 +27,7 @@ function AmountInput({ onSubmit }: AmountInputProps) {
         }}
       >
         Request Invoice
-      </button>
+      </Button>
     </div>
   );
 }

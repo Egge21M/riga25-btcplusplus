@@ -17,7 +17,6 @@ function App() {
       <main className="absolute inset-0 flex flex-col gap-4 justify-center items-center">
         <h1 className="">Cashu Tips</h1>
         <AmountInput onSubmit={handleSubmit} />
-        <button>Send Tip</button>
       </main>
 
       <PaymentModal quote={quote} setQuote={setQuote} />
